@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "AudioGrab",
+  "version": "1.1.0",
+  "description": "Download audio from any page via AudioGrab desktop app",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AudioGrab",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "notifications",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "http://127.0.0.1:7478/*",
+    "http://127.0.0.1:7479/*",
+    "http://127.0.0.1:7480/*",
+    "http://127.0.0.1:7481/*",
+    "http://127.0.0.1:7482/*",
+    "https://www.youtube.com/*",
+    "https://music.youtube.com/*",
+    "https://soundcloud.com/*",
+    "https://bandcamp.com/*",
+    "https://*.bandcamp.com/*",
+    "https://open.spotify.com/*",
+    "https://vimeo.com/*",
+    "https://www.twitch.tv/*",
+    "https://www.dailymotion.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://soundcloud.com/*",
+        "https://bandcamp.com/*",
+        "https://*.bandcamp.com/*",
+        "https://open.spotify.com/*",
+        "https://vimeo.com/*",
+        "https://www.twitch.tv/*",
+        "https://www.dailymotion.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src http://127.0.0.1:7478 http://127.0.0.1:7479 http://127.0.0.1:7480 http://127.0.0.1:7481 http://127.0.0.1:7482; style-src 'self' 'unsafe-inline'; script-src 'self'"
+  }
+}

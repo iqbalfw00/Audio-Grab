@@ -1,5 +1,9 @@
 # AudioGrab
 
+
+<img width="1203" height="616" alt="image" src="https://github.com/user-attachments/assets/d67e7a28-b79b-464a-88b0-0076c989aabf" />
+
+
 Aplikasi desktop Windows untuk mengunduh audio dari platform streaming (YouTube, YouTube Music, SoundCloud, Bandcamp, Vimeo, Twitch, Dailymotion) langsung dari browser, lewat GUI lokal dan ekstensi Chrome pendamping.
 
 AudioGrab **tidak melakukan re-encode** — file diambil apa adanya dari stream asli yang disediakan platform (mis. Opus 160kbps dari YouTube, AAC 256kbps dari YouTube Music, MP3 asli dari SoundCloud).
